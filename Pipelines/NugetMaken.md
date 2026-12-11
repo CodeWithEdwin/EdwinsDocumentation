@@ -85,3 +85,100 @@ Je moet altijd de nuget feed weer verwijderen:
       }
       exit 0
 ```
+
+
+# Project
+
+Om nu hetzelfde te doen maar dan lokaal in visual studio kun je een powershell script maken die uitgevoerd wordt bij `dotnet restore [Project]`.
+In de project file zet je zoiets:
+```
+<Target Name="BuildAndRestore" BeforeTargets="Restore">
+	<Exec Command="powershell.exe -ExecutionPolicy Bypass -File &quot;$(ProjectDir)[ScriptPath]&quot; &quot;$(ProjectPath)&quot;" />
+</Target>
+```
+
+dan maak je het volgende script:
+```
+param(
+    [string]$ProjectPath
+)
+
+# Bepaal de Git folder door het path te nemen voor de map test of dev:
+$gitPath = $ProjectPath -replace '\\(test|dev)\\.*$', ''
+
+#path waar de nuget packages gepublished worden
+$packagesNuGetPath = "$gitPath\[PackageSourceMap]"
+
+# Lokale cache folder van nuget packages
+$localNuGetCache = $(dotnet nuget locals global-packages -l) -replace 'global-packages: ', ''
+
+Write-Host "************************"
+Write-Host "-- Start PreBuild.ps1 --"
+
+Write-Host "**** Build [Solution].slnx ****"
+Write-Host "------------------------"
+cd "$gitPath\[solutionMap]"
+dotnet build **.slnx -c Release
+if ($LASTEXITCODE -ne 0) {
+	Write-Error "Build [Solution].slnx mislukt!"
+	exit 1
+}
+Write-Host "------------------------"
+Write-Host "**** Maak nuget Package ****"
+Write-Host "------------------------"
+cd "$gitPath\[ProjectMap]"
+dotnet pack -c Release -o $packagesNuGetPath --version=0.0.0-local
+if ($LASTEXITCODE -ne 0) {
+	Write-Error "Aanmaken nuget Package mislukt!"
+	exit 1
+}
+Write-Host "------------------------"
+
+Write-Host "**** Cache verwijderen van Package versie 0.0.0-local ****"
+Write-Host "------------------------"
+$packagePath = "$localNuGetCache\[PackageName]\0.0.0-local"
+
+if (Test-Path $packagePath) {
+	Write-Host "Package cache verwijderen"
+    Remove-Item $packagePath -Recurse -Force
+} else {
+	Write-Host "Package cache niet beschikbaar"
+}
+Write-Host "------------------------"
+
+Write-Host "**** Voeg nuget source LocalFeed toe ****"
+Write-Host "------------------------"
+dotnet nuget add source $packagesNuGetPath --name LocalFeed
+if ($LASTEXITCODE -ne 0) {
+	Write-Error "Toevoegen nuget source LocalFeed mislukt!"
+	exit 1
+}
+Write-Host "------------------------"
+
+Write-Host "**** Verwijder Package ****"
+Write-Host "------------------------"
+dotnet remove "$ProjectPath" package [PackageName]
+Write-Host "------------------------"
+
+Write-Host "**** Voeg Package toe ****"
+Write-Host "------------------------"
+dotnet add "$ProjectPath" package  [PackageName] --version 0.0.0-local
+if ($LASTEXITCODE -ne 0) {
+	Write-Error "Toevoegen van Package is mislukt!"
+	exit 1
+}
+Write-Host "------------------------"
+
+# Let op: deze nuget source moet altijd verwijderd worden
+Write-Host "**** Nuget source LocalFeed verwijderen ****"
+Write-Host "------------------------"
+dotnet nuget remove source LocalFeed
+if ($LASTEXITCODE -ne 0) {
+	Write-Error "Verwijderen van NuGet source 'LocalFeed' is mislukt!"
+	exit 1
+}
+Write-Host "------------------------"
+
+Write-Host "-- EINDE PreBuild.ps1 --"
+Write-Host "************************"
+```
