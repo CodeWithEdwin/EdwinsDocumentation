@@ -24,7 +24,7 @@ Dit is mijn site met documenatie.
 * [LogParser](./LogParser/index.html)
 * [ReqNRoll datum template](./ReqNRoll_datumTemplate/index.html)
 * [Unittest MemoryLogger](./UnittestMemoryLogger/index.html)
-* [Lokale branches opschonen](./Git/LokaleBranchesOpschonen.html}
+* [Lokale branches opschonen](./Git/LokaleBranchesOpschonen.html)
 # Links
 
 * [Bookmarks](./links.html)
