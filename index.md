@@ -25,7 +25,7 @@ Dit is mijn site met documenatie.
 * [ReqNRoll datum template](./ReqNRoll_datumTemplate/index.html)
 * [Unittest MemoryLogger](./UnittestMemoryLogger/index.html)
 * [Lokale branches opschonen](./Git/LokaleBranchesOpschonen.html)
-* [Nuget Package maken in pipeline](./Pipeline/NugetMaken.html)
+* [Nuget Package maken in pipeline](./Pipelines/NugetMaken.html)
 
 # Links
 
