@@ -3,6 +3,7 @@ Dit is mijn site met documenatie.
 
 # Artikelen
 
+* [Bookmarks](./links.html)
 * [Migratie Azure Devops - Azure Devops](./AzureDevops-AzureDevops-Migratie/index.html)
 * [Migratie Jira - Azure Devops](./Jira-AzureDevops-Migratie/index.html)
 * [Visual Studio](./VisualStudio/index.html)
@@ -26,10 +27,6 @@ Dit is mijn site met documenatie.
 * [Unittest MemoryLogger](./UnittestMemoryLogger/index.html)
 * [Lokale branches opschonen](./Git/LokaleBranchesOpschonen.html)
 * [Nuget Package maken in pipeline](./Pipelines/NugetMaken.html)
-
-# Links
-
-* [Bookmarks](./links.html)
 
 # Handige applicaties
 * [Wintail](https://www.baremetalsoft.com/wintail/)

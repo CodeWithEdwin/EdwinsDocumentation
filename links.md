@@ -10,6 +10,7 @@
 
 # .Net
 
+* [Official .NET support Policy](https://dotnet.microsoft.com/en-us/platform/support/policy)
 * [GitHub - pensono/FuzzDotNet: A fuzzing library for C#](https://github.com/pensono/FuzzDotNet)
 * [c# - Include header only once at the top of a rolling file - Stack Overflow](https://stackoverflow.com/questions/11203136/include-header-only-once-at-the-top-of-a-rolling-file)
 * [AntiXssEncoder Class (System.Web.Security.AntiXss) - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.web.security.antixss.antixssencoder?view=netframework-4.8.1)
@@ -33,6 +34,7 @@
 # Azure devops
 
 * [Wiki markdown](https://learn.microsoft.com/en-us/azure/devops/project/wiki/markdown-guidance?view=azure-devops)
+* [MerMaid Documentatie](https://www.mermaidflow.app/docs/)
 
 # HTML
 
