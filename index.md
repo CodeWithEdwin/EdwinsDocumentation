@@ -23,13 +23,11 @@ Dit is mijn site met documenatie.
 * [SonarQube](./SonarQube/index.html)
 * [LogParser](./LogParser/index.html)
 * [ReqNRoll datum template](./ReqNRoll_datumTemplate/index.html)
-* [Unittest SerilogLogTester](./SerilogLogTester/index.html)
-
+* [Unittest MemoryLogger](./UnittestMemoryLogger/index.html)
+* [Lokale branches opschonen][./Git/LokaleBranchesOpschonen.html]
 # Links
-* [Bookmarks](./links.html)
 
-# Powershell
-* [Lijst met framework versies van projecten in huidige map](/files/framework.ps1)
+* [Bookmarks](./links.html)
 
 # Handige applicaties
 * [Wintail](https://www.baremetalsoft.com/wintail/)
