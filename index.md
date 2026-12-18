@@ -27,7 +27,7 @@ Dit is mijn site met documenatie.
 * [Unittest MemoryLogger](./UnittestMemoryLogger/index.html)
 * [Lokale branches opschonen](./Git/LokaleBranchesOpschonen.html)
 * [Nuget Package maken in pipeline](./Pipelines/NugetMaken.html)
-* [Nuget Package updates script](./nuget/packageUpdateScript.html)
+* [Nuget Package updates script](./NuGet/packageUpdateScript.html)
 
 # Handige applicaties
 * [Wintail](https://www.baremetalsoft.com/wintail/)
