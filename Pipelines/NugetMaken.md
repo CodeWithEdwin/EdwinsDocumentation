@@ -47,6 +47,24 @@ Een tijdelijke feed toevoegen:
         --name LocalFeed
 ```
 
+De huidige versie uit de NuGet cache verwijderen:
+```
+# Clear cache
+- task: PowerShell@2
+  displayName: 'Clear cache'
+  inputs:
+    targetType: inline
+    script: |
+        $localNuGetCache = $(dotnet nuget locals global-packages -l) -replace 'global-packages: ', ''
+        $packagePath = "$localNuGetCache\tip.kogegevenskoo.client\0.0.0-local"
+        if (Test-Path $packagePath) {
+            Write-Host "Package cache verwijderen"
+            Remove-Item $packagePath -Recurse -Force
+        } else {
+            Write-Host "Package cache niet beschikbaar"
+        }
+```
+
 In het project de nieuwe zojuist gemaakte nuget gebruiken:
 ```
 # Verwijder bestaande package referentie
