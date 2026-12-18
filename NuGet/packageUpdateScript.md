@@ -1,4 +1,6 @@
-## UpdateNuGetPackages.ps1
+<< [Home](https://codewithedwin.github.io/EdwinsDocumentation/)
+
+# UpdateNuGetPackages.ps1
 Een script dat alle nuget packages update in alle csproj bestanden. Er wordt geupdate naar de nieuwste versie of de versie gespecificeerd in: UpdateNuGetPackages.json.
 Script:
 ```
